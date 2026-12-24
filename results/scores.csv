@@ -1,0 +1,49 @@
+inputs,target,model,r2,correlation,direction,chance_of_luck,train_days,test_days
+market from 2000,return,Average,0.0000,,0.6826,,3960,1490
+market from 2000,return,Linear model,-0.0957,-0.0702,0.5376,0.8416,3960,1490
+market from 2000,return,"LSTM, run 1",-0.0766,-0.1333,0.6121,0.9577,3960,1490
+market from 2000,return,"LSTM, run 2",-0.2648,0.0623,0.6141,0.2088,3960,1490
+market from 2000,return,"LSTM, run 3",-0.2733,-0.0085,0.5987,0.4905,3960,1490
+market from 2000,return,"LSTM, run 4",-0.1299,0.0417,0.5933,0.3380,3960,1490
+market from 2000,return,"LSTM, run 5",-0.2848,-0.0410,0.6161,0.6518,3960,1490
+market from 2000,volatility,Average,0.0000,,,,3960,1490
+market from 2000,volatility,Linear model,0.3651,0.6149,,0.0000,3960,1490
+market from 2000,volatility,Last month's volatility,0.2919,0.5810,,0.0000,3960,1490
+market from 2000,volatility,VIX,0.3849,0.6366,,0.0000,3960,1490
+market from 2000,volatility,"LSTM, run 1",0.3822,0.6387,,0.0000,3960,1490
+market from 2000,volatility,"LSTM, run 2",0.3005,0.6084,,0.0000,3960,1490
+market from 2000,volatility,"LSTM, run 3",0.3932,0.6512,,0.0000,3960,1490
+market from 2000,volatility,"LSTM, run 4",0.3307,0.6235,,0.0000,3960,1490
+market from 2000,volatility,"LSTM, run 5",0.3913,0.6405,,0.0000,3960,1490
+market from 2011,return,Average,0.0000,,0.6695,,1237,1283
+market from 2011,return,Linear model,-0.5231,0.0520,0.4801,0.4368,1237,1283
+market from 2011,return,"LSTM, run 1",0.0164,0.1112,0.6695,0.2124,1237,1283
+market from 2011,return,"LSTM, run 2",0.0113,0.0863,0.6695,0.3396,1237,1283
+market from 2011,return,"LSTM, run 3",0.0031,0.0327,0.6695,0.4918,1237,1283
+market from 2011,return,"LSTM, run 4",0.0111,0.0869,0.6695,0.3388,1237,1283
+market from 2011,return,"LSTM, run 5",0.0059,0.1226,0.6695,0.1720,1237,1283
+market from 2011,volatility,Average,0.0000,,,,1237,1283
+market from 2011,volatility,Linear model,0.3611,0.4671,,0.0000,1237,1283
+market from 2011,volatility,Last month's volatility,0.4212,0.5997,,0.0000,1237,1283
+market from 2011,volatility,VIX,0.4969,0.6583,,0.0000,1237,1283
+market from 2011,volatility,"LSTM, run 1",0.3402,0.5104,,0.0000,1237,1283
+market from 2011,volatility,"LSTM, run 2",0.0369,0.2064,,0.1419,1237,1283
+market from 2011,volatility,"LSTM, run 3",0.1891,0.2497,,0.1359,1237,1283
+market from 2011,volatility,"LSTM, run 4",0.0097,0.1918,,0.1634,1237,1283
+market from 2011,volatility,"LSTM, run 5",0.1955,0.2636,,0.1402,1237,1283
+market + news from 2011,return,Average,0.0000,,0.6695,,1237,1283
+market + news from 2011,return,Linear model,-0.6604,0.0870,0.5230,0.2330,1237,1283
+market + news from 2011,return,"LSTM, run 1",0.0103,0.0999,0.6695,0.2545,1237,1283
+market + news from 2011,return,"LSTM, run 2",0.0116,0.0887,0.6695,0.3018,1237,1283
+market + news from 2011,return,"LSTM, run 3",0.0069,0.0684,0.6695,0.3525,1237,1283
+market + news from 2011,return,"LSTM, run 4",0.0051,0.0597,0.6695,0.3783,1237,1283
+market + news from 2011,return,"LSTM, run 5",0.0128,0.0894,0.6695,0.3138,1237,1283
+market + news from 2011,volatility,Average,0.0000,,,,1237,1283
+market + news from 2011,volatility,Linear model,0.2487,0.4174,,0.0000,1237,1283
+market + news from 2011,volatility,Last month's volatility,0.4212,0.5997,,0.0000,1237,1283
+market + news from 2011,volatility,VIX,0.4969,0.6583,,0.0000,1237,1283
+market + news from 2011,volatility,"LSTM, run 1",0.3649,0.5617,,0.0017,1237,1283
+market + news from 2011,volatility,"LSTM, run 2",0.4326,0.5645,,0.0000,1237,1283
+market + news from 2011,volatility,"LSTM, run 3",0.4313,0.5533,,0.0000,1237,1283
+market + news from 2011,volatility,"LSTM, run 4",0.4005,0.5619,,0.0000,1237,1283
+market + news from 2011,volatility,"LSTM, run 5",0.4504,0.5596,,0.0000,1237,1283
