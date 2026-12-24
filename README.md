@@ -10,6 +10,10 @@ number anyone can look up.
 
 *The black line shows the range of five LSTM training runs.*
 
+The project has two parts: a [data pipeline](#data-engineering) that joins market data at three time scales, and a
+[model comparison](#results). The [paper](original_2025/paper.pdf) covers the data work in depth. Its model results
+were redone later, so use the ones on this page.
+
 ## Where to start
 
 1. **Read this page** for the idea and the results (3 minutes).
@@ -17,12 +21,44 @@ number anyone can look up.
    run, so you can read it on GitHub without installing anything.
 3. **Look in [forecasting/](forecasting)** for the code, in this order: `data.py`, `features.py`, `models.py`,
    `evaluate.py`.
-4. **See [original_2025/](original_2025)** for the course project this grew out of, and what it got wrong.
+4. **Read the [paper](original_2025/paper.pdf)** for the data engineering, and see [original_2025/](original_2025) for
+   the notebook behind it and what changed since.
 
 Using an AI assistant? Give it this repo and ask it to start with this README, then the notebook, then `forecasting/`.
-The results in `original_2025/` are kept for history and should not be used.
+In `original_2025/`, the data engineering is worth reading, but the model results are out of date.
 
-## How it works
+## Data engineering
+
+Free market data comes in pieces: daily prices go back decades, hourly prices about three years, and minute prices only
+a few days. The original pipeline joins all three into one timeline of 12,655 rows.
+
+```mermaid
+flowchart LR
+    A["Daily prices<br/>1999 to 2023<br/>6,002 rows"] --> D["One timeline,<br/>no overlaps"]
+    B["Hourly prices<br/>2023 to 2025<br/>5,040 rows"] --> D
+    C["Minute prices<br/>last 5 days<br/>1,613 rows"] --> D
+    D --> E["Mark anchors:<br/>day and hour closes"]
+    E --> F["60 features:<br/>returns, volume,<br/>volatility"]
+    F --> G["Checks"]
+    S["Daily sentiment"] --> H["Model table"]
+    G --> H
+```
+
+**The problem:** on a mixed timeline, "the last 5 rows" can mean 5 days, 5 hours or 5 minutes. An ordinary rolling
+window would blend them together.
+
+**The solution is an anchor system.** Each row is marked if it closes a day or an hour. A 5-day return is calculated only
+from day closes, then carried forward until the next one. So a minute row can hold a 5-day, a 3-hour and a 15-minute
+return at once, each measured on its own clock.
+
+**The checks** look for gaps, duplicates and overlaps, confirm that each feature changes only at its own anchors, and
+confirm that it starts only once it has enough history.
+
+The code is in the [original notebook](original_2025/technical_notebook.ipynb), and sections 2 and 3 of the
+[paper](original_2025/paper.pdf) explain it. The model comparison below uses daily prices only, because five days of
+minute data is too little to train on.
+
+## How the comparison works
 
 1. **Data:** daily QQQ prices from 1999 to 2024, the VIX, and a daily sentiment table (Federal Reserve news
    sentiment, the CNN Fear & Greed index, and FinBERT scores of news headlines).
@@ -75,7 +111,7 @@ linear model worse.
 | [data/](data) | Daily QQQ prices and the daily sentiment table |
 | [run_study.py](run_study.py) | Trains every model and saves the scores in [results/](results) |
 | [tests/](tests) | Checks, including that inputs ignore the future and the LSTM never sees test data |
-| [original_2025/](original_2025) | The first version: paper, notebook and notes on its problems |
+| [original_2025/](original_2025) | The paper, the original pipeline notebook, and notes on what changed |
 
 ## Run it yourself (optional)
 
@@ -101,7 +137,7 @@ Exact numbers can differ slightly between computers.
 
 ## Credits
 
-Built by Yulian Gogov: data engineering, features, models and evaluation. **Sviatoslav Shevchenko** built the
+Built by Yulian Gogov: market data engineering, features, models and evaluation. **Sviatoslav Shevchenko** built the
 sentiment data. It started as our DS 340 project at Boston University, and the
 [original repo](https://github.com/sshevche-cell/DS340Project) has the full sentiment work.
 
