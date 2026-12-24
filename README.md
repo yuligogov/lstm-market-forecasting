@@ -32,17 +32,7 @@ In `original_2025/`, the data engineering is worth reading, but the model result
 Free market data comes in pieces: daily prices go back decades, hourly prices about three years, and minute prices only
 a few days. The original pipeline joins all three into one timeline of 12,655 rows.
 
-```mermaid
-flowchart LR
-    A["Daily prices<br/>1999 to 2023<br/>6,002 rows"] --> D["One timeline,<br/>no overlaps"]
-    B["Hourly prices<br/>2023 to 2025<br/>5,040 rows"] --> D
-    C["Minute prices<br/>last 5 days<br/>1,613 rows"] --> D
-    D --> E["Mark anchors:<br/>day and hour closes"]
-    E --> F["60 features:<br/>returns, volume,<br/>volatility"]
-    F --> G["Checks"]
-    S["Daily sentiment"] --> H["Model table"]
-    G --> H
-```
+![The data pipeline: three price sources become one timeline, then anchors, features and checks](images/data_pipeline.png)
 
 **The problem:** on a mixed timeline, "the last 5 rows" can mean 5 days, 5 hours or 5 minutes. An ordinary rolling
 window would blend them together.
